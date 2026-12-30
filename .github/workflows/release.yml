@@ -26,7 +26,7 @@ jobs:
       - name: Build AppImage
         run: npm run dist
       - name: Upload AppImage
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: enhaplayer-linux
           path: release/ENHAPLAYER-*-x86_64.AppImage
@@ -48,7 +48,7 @@ jobs:
       - name: Build Windows packages
         run: npm run dist:win
       - name: Upload Windows packages
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: enhaplayer-windows
           path: |
@@ -82,7 +82,7 @@ jobs:
       - name: Build APK
         run: npm run dist:android
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: enhaplayer-android
           path: release/ENHAPLAYER-*-android-debug.apk
