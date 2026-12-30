@@ -1,0 +1,109 @@
+name: Build release artifacts
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux AppImage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build AppImage
+        run: npm run dist
+      - name: Upload AppImage
+        uses: actions/upload-artifact@v4
+        with:
+          name: enhaplayer-linux
+          path: release/ENHAPLAYER-*-x86_64.AppImage
+          if-no-files-found: error
+
+  windows:
+    name: Windows portable EXE and ZIP
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build Windows packages
+        run: npm run dist:win
+      - name: Upload Windows packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: enhaplayer-windows
+          path: |
+            release/ENHAPLAYER-*-win-x64.exe
+            release/ENHAPLAYER-*-win-x64.zip
+          if-no-files-found: error
+
+  android:
+    name: Android debug APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools, platforms;android-37.0, build-tools;36.0.0'
+      - name: Install dependencies
+        run: npm ci
+      - name: Build APK
+        run: npm run dist:android
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: enhaplayer-android
+          path: release/ENHAPLAYER-*-android-debug.apk
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish GitHub release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [linux, windows, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: enhaplayer-*
+          path: release-assets
+          merge-multiple: true
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*

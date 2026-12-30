@@ -1,0 +1,524 @@
+/* ==========================================================================
+   ENHAPLAYER · Themes
+   The default "red" palette lives in base.css as :root. Each block below
+   overrides the same tokens so every component follows the active theme.
+   ========================================================================== */
+
+/* Yaru Aubergine — classic Ubuntu purple with orange accent -------------- */
+[data-theme='yaru'] {
+  --bg: #14101a;
+  --bg-deep: #0f0c14;
+  --bg-sidebar: #18131f;
+  --bg-bar: rgba(22, 17, 29, 0.92);
+  --surface: #211a2b;
+  --surface-2: #292133;
+  --surface-3: #332a40;
+  --surface-hover: #2e2539;
+
+  --text: #f5f1f8;
+  --text-strong: #ffffff;
+  --text-dim: #bdb2cc;
+  --text-faint: #897e9b;
+
+  --accent: #f06a2a;
+  --accent-rgb: 240, 106, 42;
+  --accent-strong: #e95420;
+  --accent-strong-rgb: 233, 84, 32;
+  --accent-light: #f77a3c;
+  --accent-light-hover: #ff8a50;
+  --accent-strong-hover: #f05f2b;
+  --accent-text: #ff9560;
+  --accent-text-hover: #ffb085;
+
+  --green: #5fd08f;
+  --green-rgb: 95, 208, 143;
+  --red: #ff7369;
+  --red-rgb: 255, 115, 105;
+  --red-text: #ffaaa3;
+  --yellow: #f5c451;
+  --yellow-rgb: 245, 196, 81;
+  --yellow-text: #e6c680;
+  --purple-rgb: 126, 86, 220;
+  --purple-text: #c7b6ff;
+  --heart: #ff7a70;
+
+  --bg-grad-top: #17121e;
+  --bg-grad-bottom: #120e18;
+  --bg-glow-1: rgba(240, 106, 42, 0.11);
+  --bg-glow-2: rgba(120, 70, 200, 0.12);
+  --titlebar-bg: #130f19;
+  --sidebar-grad-top: #19141f;
+  --sidebar-grad-bottom: #15111b;
+  --topbar-top: rgba(23, 18, 30, 0.94);
+  --topbar-bottom: rgba(23, 18, 30, 0.78);
+  --player-top: rgba(28, 22, 38, 0.96);
+  --player-bottom: rgba(19, 14, 26, 0.98);
+  --queue-bg: #1b1524;
+  --menu-bg: #2b2337;
+  --toast-bg: #2c2438;
+  --modal-bg: #231c2e;
+  --modal-footer-bg: rgba(0, 0, 0, 0.16);
+  --surface-overlay: rgba(33, 26, 43, 0.94);
+  --overlay-bg: rgba(8, 6, 12, 0.66);
+  --scrim: rgba(12, 9, 17, 0.78);
+  --input-bg: rgba(13, 10, 18, 0.65);
+  --input-bg-focus: rgba(13, 10, 18, 0.9);
+  --input-bg-strong: rgba(12, 9, 17, 0.72);
+  --inset-bg: rgba(10, 8, 14, 0.6);
+  --inset-bg-soft: rgba(10, 8, 14, 0.42);
+  --badge-ring: #1b1523;
+
+  --card-top: #251e30;
+  --card-bottom: #201929;
+  --card-hover-top: #2e2540;
+  --card-hover-bottom: #241c31;
+  --card-soft-top: rgba(42, 33, 55, 0.72);
+  --card-soft-bottom: rgba(32, 25, 42, 0.72);
+  --card-current-bottom: rgba(36, 27, 44, 0.9);
+  --panel-top: rgba(37, 30, 48, 0.82);
+  --panel-bottom: rgba(31, 24, 41, 0.82);
+
+  --hero-border: rgba(255, 255, 255, 0.09);
+  --hero-grad-1: #2f1f44;
+  --hero-grad-2: #251b34;
+  --hero-grad-3: #2c1d28;
+  --hero-copy: #d6cbe4;
+  --chip-bg: rgba(27, 20, 37, 0.88);
+  --cover-empty-1: #3a2a4a;
+  --cover-empty-2: #221a2e;
+
+  --select-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23bdb2cc' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+}
+
+
+/* Midnight — deep blue night with an azure accent ------------------------- */
+[data-theme='midnight'] {
+  --bg: #0b1220;
+  --bg-deep: #070c16;
+  --bg-sidebar: #0d1524;
+  --bg-bar: rgba(12, 20, 35, 0.92);
+  --surface: #121c2e;
+  --surface-2: #18253b;
+  --surface-3: #21314d;
+  --surface-hover: #1c2b44;
+
+  --text: #f0f5ff;
+  --text-strong: #ffffff;
+  --text-dim: #b2c0d8;
+  --text-faint: #8496b6;
+
+  --accent: #3b9eff;
+  --accent-rgb: 59, 158, 255;
+  --accent-strong: #1f7ae0;
+  --accent-strong-rgb: 31, 122, 224;
+  --accent-light: #5cb0ff;
+  --accent-light-hover: #79c0ff;
+  --accent-strong-hover: #2b86ea;
+  --accent-text: #8cc6ff;
+  --accent-text-hover: #b3d8ff;
+
+  --green: #5ed6b0;
+  --green-rgb: 94, 214, 176;
+  --red: #ff7a8a;
+  --red-rgb: 255, 122, 138;
+  --red-text: #ffb3bd;
+  --yellow: #f6c85f;
+  --yellow-rgb: 246, 200, 95;
+  --yellow-text: #f0d79b;
+  --purple-rgb: 140, 120, 255;
+  --purple-text: #cdc2ff;
+  --heart: #ff7a8a;
+
+  --bg-grad-top: #0e1728;
+  --bg-grad-bottom: #070d18;
+  --bg-glow-1: rgba(59, 158, 255, 0.14);
+  --bg-glow-2: rgba(100, 84, 230, 0.14);
+  --titlebar-bg: #080f1c;
+  --sidebar-grad-top: #0d1524;
+  --sidebar-grad-bottom: #0a111e;
+  --topbar-top: rgba(12, 20, 35, 0.94);
+  --topbar-bottom: rgba(12, 20, 35, 0.78);
+  --player-top: rgba(14, 23, 39, 0.96);
+  --player-bottom: rgba(8, 14, 25, 0.98);
+  --queue-bg: #0d1626;
+  --menu-bg: #16233a;
+  --toast-bg: #17253e;
+  --modal-bg: #121d31;
+  --modal-footer-bg: rgba(0, 0, 0, 0.2);
+  --surface-overlay: rgba(18, 29, 49, 0.95);
+  --overlay-bg: rgba(4, 8, 16, 0.7);
+  --scrim: rgba(4, 8, 16, 0.8);
+  --input-bg: rgba(5, 10, 19, 0.65);
+  --input-bg-focus: rgba(5, 10, 19, 0.9);
+  --input-bg-strong: rgba(5, 10, 19, 0.72);
+  --inset-bg: rgba(5, 10, 19, 0.55);
+  --inset-bg-soft: rgba(5, 10, 19, 0.4);
+  --badge-ring: #0b1424;
+
+  --card-top: #142036;
+  --card-bottom: #101a2d;
+  --card-hover-top: #1a2a45;
+  --card-hover-bottom: #152138;
+  --card-soft-top: rgba(24, 40, 66, 0.72);
+  --card-soft-bottom: rgba(17, 29, 48, 0.72);
+  --card-current-bottom: rgba(18, 30, 52, 0.9);
+  --panel-top: rgba(20, 33, 55, 0.82);
+  --panel-bottom: rgba(15, 26, 44, 0.82);
+
+  --hero-border: rgba(140, 190, 255, 0.16);
+  --hero-grad-1: #17325c;
+  --hero-grad-2: #122647;
+  --hero-grad-3: #1a2545;
+  --hero-copy: #c7d7ee;
+  --chip-bg: rgba(10, 20, 36, 0.88);
+  --cover-empty-1: #2a3c60;
+  --cover-empty-2: #141f35;
+
+  --select-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b2c0d8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+}
+
+/* Emerald — deep forest with a mint accent ------------------------------- */
+[data-theme='emerald'] {
+  --bg: #0c1613;
+  --bg-deep: #07100d;
+  --bg-sidebar: #0e1a16;
+  --bg-bar: rgba(14, 26, 22, 0.92);
+  --surface: #13231d;
+  --surface-2: #192e27;
+  --surface-3: #223c32;
+  --surface-hover: #1c332b;
+
+  --text: #f0f8f4;
+  --text-strong: #ffffff;
+  --text-dim: #b4c9be;
+  --text-faint: #819b8d;
+
+  --accent: #2fbf8f;
+  --accent-rgb: 47, 191, 143;
+  --accent-strong: #1e9e74;
+  --accent-strong-rgb: 30, 158, 116;
+  --accent-light: #4cd3a4;
+  --accent-light-hover: #6be0b7;
+  --accent-strong-hover: #27ae82;
+  --accent-text: #7fe3c0;
+  --accent-text-hover: #a8f0d6;
+
+  --green: #4fd6a0;
+  --green-rgb: 79, 214, 160;
+  --red: #ff8078;
+  --red-rgb: 255, 128, 120;
+  --red-text: #ffb3ad;
+  --yellow: #f2c766;
+  --yellow-rgb: 242, 199, 102;
+  --yellow-text: #ecd49c;
+  --purple-rgb: 132, 116, 230;
+  --purple-text: #c9bfff;
+  --heart: #ff7f8f;
+
+  --bg-grad-top: #0f1c18;
+  --bg-grad-bottom: #08110e;
+  --bg-glow-1: rgba(47, 191, 143, 0.13);
+  --bg-glow-2: rgba(70, 160, 190, 0.12);
+  --titlebar-bg: #08120f;
+  --sidebar-grad-top: #0e1a16;
+  --sidebar-grad-bottom: #0b1612;
+  --topbar-top: rgba(14, 27, 22, 0.94);
+  --topbar-bottom: rgba(14, 27, 22, 0.78);
+  --player-top: rgba(17, 31, 26, 0.96);
+  --player-bottom: rgba(9, 18, 14, 0.98);
+  --queue-bg: #0e1a16;
+  --menu-bg: #182b24;
+  --toast-bg: #192d26;
+  --modal-bg: #13231d;
+  --modal-footer-bg: rgba(0, 0, 0, 0.2);
+  --surface-overlay: rgba(19, 36, 30, 0.95);
+  --overlay-bg: rgba(4, 10, 8, 0.7);
+  --scrim: rgba(4, 10, 8, 0.8);
+  --input-bg: rgba(4, 11, 8, 0.65);
+  --input-bg-focus: rgba(4, 11, 8, 0.9);
+  --input-bg-strong: rgba(4, 11, 8, 0.72);
+  --inset-bg: rgba(4, 11, 8, 0.55);
+  --inset-bg-soft: rgba(4, 11, 8, 0.4);
+  --badge-ring: #0c1713;
+
+  --card-top: #14261f;
+  --card-bottom: #10201a;
+  --card-hover-top: #1b3229;
+  --card-hover-bottom: #152820;
+  --card-soft-top: rgba(24, 45, 37, 0.72);
+  --card-soft-bottom: rgba(16, 32, 26, 0.72);
+  --card-current-bottom: rgba(17, 34, 27, 0.9);
+  --panel-top: rgba(20, 38, 31, 0.82);
+  --panel-bottom: rgba(14, 29, 23, 0.82);
+
+  --hero-border: rgba(150, 230, 200, 0.14);
+  --hero-grad-1: #163b31;
+  --hero-grad-2: #122d28;
+  --hero-grad-3: #1c2a33;
+  --hero-copy: #c2dcd0;
+  --chip-bg: rgba(9, 22, 17, 0.88);
+  --cover-empty-1: #244438;
+  --cover-empty-2: #13241e;
+
+  --select-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b4c9be' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+}
+
+/* Rose — dark plum with a warm rose accent ------------------------------- */
+[data-theme='rose'] {
+  --bg: #170e15;
+  --bg-deep: #10080f;
+  --bg-sidebar: #1a0f18;
+  --bg-bar: rgba(27, 15, 25, 0.92);
+  --surface: #251624;
+  --surface-2: #2f1d2d;
+  --surface-3: #3c2639;
+  --surface-hover: #35212f;
+
+  --text: #fbf0f8;
+  --text-strong: #ffffff;
+  --text-dim: #d3bccb;
+  --text-faint: #a08695;
+
+  --accent: #f25c9a;
+  --accent-rgb: 242, 92, 154;
+  --accent-strong: #d93c7f;
+  --accent-strong-rgb: 217, 60, 127;
+  --accent-light: #ff77ad;
+  --accent-light-hover: #ff94bf;
+  --accent-strong-hover: #e94b8c;
+  --accent-text: #ff9cc5;
+  --accent-text-hover: #ffc0da;
+
+  --green: #63d3a2;
+  --green-rgb: 99, 211, 162;
+  --red: #ff7d7d;
+  --red-rgb: 255, 125, 125;
+  --red-text: #ffb1b1;
+  --yellow: #f6c66a;
+  --yellow-rgb: 246, 198, 106;
+  --yellow-text: #f0d7a6;
+  --purple-rgb: 160, 120, 255;
+  --purple-text: #d3c4ff;
+  --heart: #ff7aa8;
+
+  --bg-grad-top: #1b1019;
+  --bg-grad-bottom: #110910;
+  --bg-glow-1: rgba(242, 92, 154, 0.13);
+  --bg-glow-2: rgba(120, 70, 200, 0.15);
+  --titlebar-bg: #130a12;
+  --sidebar-grad-top: #1b1019;
+  --sidebar-grad-bottom: #150c14;
+  --topbar-top: rgba(27, 16, 25, 0.94);
+  --topbar-bottom: rgba(27, 16, 25, 0.78);
+  --player-top: rgba(31, 18, 29, 0.96);
+  --player-bottom: rgba(16, 9, 15, 0.98);
+  --queue-bg: #1a0f18;
+  --menu-bg: #2f1d2d;
+  --toast-bg: #301d2e;
+  --modal-bg: #251624;
+  --modal-footer-bg: rgba(0, 0, 0, 0.2);
+  --surface-overlay: rgba(39, 23, 37, 0.95);
+  --overlay-bg: rgba(10, 5, 9, 0.7);
+  --scrim: rgba(10, 5, 9, 0.8);
+  --input-bg: rgba(12, 6, 11, 0.65);
+  --input-bg-focus: rgba(12, 6, 11, 0.9);
+  --input-bg-strong: rgba(12, 6, 11, 0.72);
+  --inset-bg: rgba(12, 6, 11, 0.55);
+  --inset-bg-soft: rgba(12, 6, 11, 0.4);
+  --badge-ring: #1b1019;
+
+  --card-top: #2a1928;
+  --card-bottom: #231522;
+  --card-hover-top: #34202f;
+  --card-hover-bottom: #291a27;
+  --card-soft-top: rgba(50, 30, 47, 0.72);
+  --card-soft-bottom: rgba(37, 22, 35, 0.72);
+  --card-current-bottom: rgba(39, 23, 37, 0.9);
+  --panel-top: rgba(43, 26, 40, 0.82);
+  --panel-bottom: rgba(33, 20, 32, 0.82);
+
+  --hero-border: rgba(255, 170, 205, 0.14);
+  --hero-grad-1: #452038;
+  --hero-grad-2: #341a2e;
+  --hero-grad-3: #3a1d2b;
+  --hero-copy: #e6c9da;
+  --chip-bg: rgba(25, 13, 23, 0.88);
+  --cover-empty-1: #4b2a42;
+  --cover-empty-2: #271622;
+
+  --select-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23d3bccb' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+}
+
+/* AMOLED — true black with a vivid orange accent ------------------------- */
+[data-theme='amoled'] {
+  --bg: #000000;
+  --bg-deep: #000000;
+  --bg-sidebar: #050506;
+  --bg-bar: rgba(8, 8, 9, 0.94);
+  --surface: #0d0d0f;
+  --surface-2: #141416;
+  --surface-3: #1d1d21;
+  --surface-hover: #19191d;
+
+  --text: #f5f5f7;
+  --text-strong: #ffffff;
+  --text-dim: #b9b9c2;
+  --text-faint: #84848f;
+
+  --accent: #ff6a2a;
+  --accent-rgb: 255, 106, 42;
+  --accent-strong: #e95420;
+  --accent-strong-rgb: 233, 84, 32;
+  --accent-light: #ff7d42;
+  --accent-light-hover: #ff925c;
+  --accent-strong-hover: #f0622e;
+  --accent-text: #ff9560;
+  --accent-text-hover: #ffb085;
+
+  --bg-grad-top: #050506;
+  --bg-grad-bottom: #000000;
+  --bg-glow-1: rgba(255, 106, 42, 0.07);
+  --bg-glow-2: rgba(120, 70, 200, 0.05);
+  --titlebar-bg: #000000;
+  --sidebar-grad-top: #08080a;
+  --sidebar-grad-bottom: #030304;
+  --topbar-top: rgba(6, 6, 8, 0.94);
+  --topbar-bottom: rgba(6, 6, 8, 0.78);
+  --player-top: rgba(10, 10, 12, 0.97);
+  --player-bottom: rgba(0, 0, 0, 0.99);
+  --queue-bg: #08080a;
+  --menu-bg: #141416;
+  --toast-bg: #151518;
+  --modal-bg: #101013;
+  --modal-footer-bg: rgba(255, 255, 255, 0.04);
+  --surface-overlay: rgba(14, 14, 16, 0.97);
+  --overlay-bg: rgba(0, 0, 0, 0.78);
+  --scrim: rgba(0, 0, 0, 0.85);
+  --input-bg: rgba(255, 255, 255, 0.045);
+  --input-bg-focus: rgba(255, 255, 255, 0.07);
+  --input-bg-strong: rgba(255, 255, 255, 0.05);
+  --inset-bg: rgba(255, 255, 255, 0.04);
+  --inset-bg-soft: rgba(255, 255, 255, 0.03);
+  --badge-ring: #000000;
+
+  --card-top: #111114;
+  --card-bottom: #0c0c0f;
+  --card-hover-top: #18181c;
+  --card-hover-bottom: #121216;
+  --card-soft-top: rgba(20, 20, 23, 0.72);
+  --card-soft-bottom: rgba(13, 13, 16, 0.72);
+  --card-current-bottom: rgba(20, 17, 16, 0.92);
+  --panel-top: rgba(15, 15, 18, 0.85);
+  --panel-bottom: rgba(10, 10, 12, 0.85);
+
+  --hero-border: rgba(255, 255, 255, 0.12);
+  --hero-grad-1: #231607;
+  --hero-grad-2: #1a1208;
+  --hero-grad-3: #140d0b;
+  --hero-copy: #d4c5bb;
+  --chip-bg: rgba(10, 10, 12, 0.92);
+  --cover-empty-1: #2e2222;
+  --cover-empty-2: #141012;
+}
+
+/* Light — Yaru inspired daylight theme ----------------------------------- */
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f6f2f8;
+  --bg-deep: #eee8f3;
+  --bg-sidebar: #f3eef7;
+  --bg-bar: rgba(248, 245, 251, 0.92);
+  --surface: #ffffff;
+  --surface-2: #f6f1fa;
+  --surface-3: #ece4f3;
+  --surface-hover: #f1eaf7;
+
+  --fg-rgb: 48, 32, 60;
+  --border: rgba(var(--fg-rgb), 0.13);
+  --border-strong: rgba(var(--fg-rgb), 0.24);
+
+  --text: #241a2e;
+  --text-strong: #140d1c;
+  --text-dim: #5b4a67;
+  --text-faint: #776680;
+
+  --accent: #e95420;
+  --accent-rgb: 233, 84, 32;
+  --accent-strong: #c9400f;
+  --accent-strong-rgb: 201, 64, 15;
+  --accent-light: #f46a35;
+  --accent-light-hover: #fb7a46;
+  --accent-strong-hover: #d94817;
+  --accent-soft: rgba(var(--accent-rgb), 0.12);
+  --accent-softer: rgba(var(--accent-rgb), 0.07);
+  --accent-text: #b8420f;
+  --accent-text-hover: #94340a;
+  --accent-contrast: #ffffff;
+
+  --green: #157f4c;
+  --green-rgb: 21, 127, 76;
+  --green-soft: rgba(var(--green-rgb), 0.11);
+  --red: #c7362c;
+  --red-rgb: 199, 54, 44;
+  --red-soft: rgba(var(--red-rgb), 0.1);
+  --red-text: #a82a22;
+  --yellow: #96650a;
+  --yellow-rgb: 150, 101, 10;
+  --yellow-soft: rgba(var(--yellow-rgb), 0.13);
+  --yellow-text: #7a5208;
+  --purple-rgb: 108, 76, 200;
+  --purple-text: #5a3fbf;
+  --heart: #d81b60;
+
+  --shadow-sm: 0 2px 8px rgba(40, 20, 60, 0.08);
+  --shadow: 0 12px 30px rgba(40, 20, 60, 0.12);
+  --shadow-lg: 0 24px 60px rgba(40, 20, 60, 0.2);
+
+  --bg-grad-top: #faf7fc;
+  --bg-grad-bottom: #f1ebf6;
+  --bg-glow-1: rgba(233, 84, 32, 0.1);
+  --bg-glow-2: rgba(130, 90, 220, 0.1);
+  --titlebar-bg: #f1eaf6;
+  --sidebar-grad-top: #f8f3fb;
+  --sidebar-grad-bottom: #f1eaf6;
+  --topbar-top: rgba(250, 247, 252, 0.95);
+  --topbar-bottom: rgba(250, 247, 252, 0.82);
+  --player-top: rgba(255, 255, 255, 0.96);
+  --player-bottom: rgba(247, 243, 250, 0.98);
+  --queue-bg: #fbf8fd;
+  --menu-bg: #ffffff;
+  --toast-bg: #ffffff;
+  --modal-bg: #ffffff;
+  --modal-footer-bg: rgba(40, 20, 60, 0.04);
+  --surface-overlay: rgba(255, 255, 255, 0.97);
+  --overlay-bg: rgba(30, 18, 40, 0.42);
+  --scrim: rgba(30, 18, 40, 0.5);
+  --input-bg: rgba(255, 255, 255, 0.75);
+  --input-bg-focus: #ffffff;
+  --input-bg-strong: #ffffff;
+  --inset-bg: rgba(50, 30, 65, 0.055);
+  --inset-bg-soft: rgba(50, 30, 65, 0.045);
+  --badge-ring: #ffffff;
+
+  --card-top: #ffffff;
+  --card-bottom: #fcf9fe;
+  --card-hover-top: #ffffff;
+  --card-hover-bottom: #f6f0fa;
+  --card-soft-top: rgba(255, 255, 255, 0.78);
+  --card-soft-bottom: rgba(250, 246, 253, 0.78);
+  --card-current-bottom: rgba(255, 255, 255, 0.94);
+  --panel-top: rgba(255, 255, 255, 0.86);
+  --panel-bottom: rgba(251, 247, 254, 0.86);
+
+  --hero-border: rgba(48, 32, 60, 0.1);
+  --hero-grad-1: #ffe9dc;
+  --hero-grad-2: #f5e8f4;
+  --hero-grad-3: #eae6fb;
+  --hero-copy: #574463;
+  --chip-bg: rgba(255, 255, 255, 0.9);
+  --cover-empty-1: #e6d6f0;
+  --cover-empty-2: #cdb9dd;
+
+  --select-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235b4a67' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+}

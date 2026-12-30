@@ -1,0 +1,59 @@
+name: Bug report
+description: Report a reproducible problem in ENHAPLAYER
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search existing issues first. Never upload `cookies.txt`, credentials, private media, or unredacted personal paths.
+  - type: input
+    id: version
+    attributes:
+      label: ENHAPLAYER version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Linux desktop
+        - Windows desktop
+        - Android
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS version, device, and relevant tool versions (yt-dlp/ffmpeg), if applicable.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: 1. Open …\n2. Select …\n3. See error …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or logs
+      description: Redact usernames, file paths, cookies, tokens, and personal media details before attaching.

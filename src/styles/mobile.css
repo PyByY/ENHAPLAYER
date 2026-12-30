@@ -1,0 +1,495 @@
+/* ==========================================================================
+   ENHAPLAYER · Web + mobile adaptations
+   Desktop Electron keeps the full Ubuntu-style shell. On Android / the browser
+   there are no window controls, and narrow screens switch to a touch layout.
+   ========================================================================== */
+
+.app.is-web .window-controls {
+  display: none;
+}
+.app.is-web .titlebar {
+  -webkit-app-region: no-drag;
+  padding-right: 14px;
+}
+.app.is-mobile {
+  height: 100vh;
+  height: 100dvh;
+}
+
+@media (max-width: 860px) {
+  html,
+  body {
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .app {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  /* Title bar isn't needed inside the app shell on phones. */
+  .titlebar {
+    display: none;
+  }
+
+  /* Body becomes a column: nav strip, then content. */
+  .app-body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: calc(6px + env(safe-area-inset-top)) 8px 6px;
+    border-right: none;
+    border-bottom: 1px solid rgba(var(--fg-rgb), 0.07);
+    overflow: hidden;
+  }
+  .brand,
+  .sidebar-divider,
+  .sidebar-section-head,
+  .sidebar-playlists {
+    display: none;
+  }
+  .nav {
+    flex: 1;
+    min-width: 0;
+    flex-direction: row;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 1px;
+  }
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-item {
+    width: auto;
+    flex: 0 0 auto;
+    height: 38px;
+    padding: 0 11px;
+    gap: 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .nav-item.is-active {
+    background: var(--accent-soft);
+  }
+  .nav-item.is-active::before {
+    display: none;
+  }
+  .sidebar-foot {
+    padding: 0;
+    margin: 0;
+    border-top: none;
+    flex-shrink: 0;
+  }
+  .sidebar-foot .nav-item {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .sidebar-foot .nav-label,
+  .nav-hint {
+    display: none;
+  }
+
+  .main {
+    min-height: 0;
+  }
+
+  .topbar {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px 6px;
+    background: transparent;
+    backdrop-filter: none;
+    border-bottom: none;
+  }
+  .topbar-title {
+    flex: 1;
+    font-size: 20px;
+  }
+  .topbar-actions {
+    width: 100%;
+    gap: 6px;
+  }
+  .search-box {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  .search-box input {
+    height: 38px;
+    padding-right: 34px;
+  }
+  .search-kbd {
+    display: none;
+  }
+  .search-clear {
+    right: 4px;
+  }
+  .topbar-btn {
+    height: 38px;
+    flex-shrink: 0;
+  }
+
+  .content {
+    padding: 8px 12px 24px;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: auto;
+  }
+
+  .page {
+    gap: 16px;
+  }
+
+  .page-toolbar {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .toolbar-actions {
+    width: 100%;
+  }
+
+  /* Home hero ------------------------------------------------------------- */
+  .hero {
+    min-height: 0;
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+  .hero h2 {
+    margin: 10px 0 8px;
+    font-size: clamp(26px, 7vw, 34px);
+  }
+  .hero-copy {
+    font-size: 13.5px;
+  }
+  .hero-actions {
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  .hero-art {
+    display: none;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .feature-card {
+    padding: 16px;
+  }
+
+  .section-head h2 {
+    font-size: 16px;
+  }
+
+  .card-row {
+    grid-auto-columns: minmax(138px, 42vw);
+    gap: 11px;
+  }
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+    gap: 14px 10px;
+  }
+
+  .panel {
+    border-radius: 16px;
+  }
+  .empty-state {
+    padding: 34px 16px;
+  }
+
+  /* Detail pages ---------------------------------------------------------- */
+  .detail-hero {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 4px 0 2px;
+    text-align: center;
+  }
+  .detail-info {
+    align-items: center;
+    width: 100%;
+    padding-bottom: 0;
+  }
+  .detail-cover,
+  .favorites-hero .fav-art {
+    width: 148px;
+    height: 148px;
+    border-radius: 18px;
+  }
+  .detail-cover.is-round {
+    border-radius: 50%;
+  }
+  .favorites-hero .fav-art {
+    border-radius: 20px;
+  }
+  .detail-title {
+    font-size: clamp(22px, 6.5vw, 30px);
+  }
+  .detail-desc {
+    font-size: 13px;
+  }
+  .detail-actions {
+    justify-content: center;
+    margin-top: 4px;
+  }
+  .detail-actions .btn {
+    height: 40px;
+  }
+
+  /* Track list: compact columns, no album or drag handle ------------------ */
+  .track-head,
+  .track-row,
+  .track-table.is-sortable .track-head,
+  .track-row.is-sortable,
+  .track-table.no-album .track-head,
+  .track-row.no-album,
+  .track-table.is-sortable.no-album .track-head,
+  .track-row.is-sortable.no-album {
+    grid-template-columns: 22px 34px minmax(0, 1fr) 58px 32px;
+    column-gap: 6px;
+    padding: 0 8px;
+  }
+  .track-row {
+    height: 54px;
+  }
+  .track-album,
+  .track-row.is-sortable .drag-handle,
+  .track-row .track-add {
+    display: none;
+  }
+  .track-table.is-sortable .track-head > span:nth-child(1),
+  .track-table.is-sortable:not(.no-album) .track-head > span:nth-child(5),
+  .track-table:not(.is-sortable):not(.no-album) .track-head > span:nth-child(4) {
+    display: none;
+  }
+  .track-cover {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+  .track-title {
+    font-size: 13px;
+  }
+  .track-artist {
+    font-size: 11.5px;
+  }
+  .track-duration {
+    font-size: 11px;
+  }
+  .track-actions {
+    gap: 0;
+  }
+  .track-actions .icon-btn {
+    width: 28px;
+  }
+
+  /* Settings -------------------------------------------------------------- */
+  .settings-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .settings-card {
+    padding: 16px 14px;
+    gap: 14px;
+  }
+  .settings-card-head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .settings-head-btn,
+  .settings-card-head .status-pill {
+    margin-left: 48px;
+  }
+  .theme-grid {
+    grid-template-columns: 1fr;
+  }
+  .folder-row {
+    flex-wrap: wrap;
+  }
+  .folder-path {
+    flex-basis: 100%;
+  }
+  .danger-zone {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .settings-footnote {
+    font-size: 11.5px;
+  }
+
+  /* Modals ---------------------------------------------------------------- */
+  .modal-overlay {
+    padding: 12px;
+  }
+  .modal {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 18px;
+  }
+  .modal-head {
+    padding: 16px 12px 10px 16px;
+  }
+  .modal-body {
+    padding: 6px 16px 18px;
+  }
+  .modal-footer {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+  .modal-footer .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .import-tip {
+    font-size: 12px;
+  }
+
+  /* Queue drawer becomes a full-screen sheet ------------------------------ */
+  .queue-drawer {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    border-left: none;
+    border-radius: 0;
+    z-index: 110;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: none;
+  }
+
+  /* Player bar ------------------------------------------------------------ */
+  .playerbar {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'track right'
+      'center center';
+    gap: 6px 8px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.24);
+  }
+  .player-track {
+    grid-area: track;
+    gap: 9px;
+  }
+  .player-cover {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+  }
+  .player-title {
+    font-size: 13px;
+  }
+  .player-artist {
+    font-size: 11.5px;
+  }
+  .player-heart {
+    width: 30px;
+    height: 30px;
+  }
+  .player-center {
+    grid-area: center;
+    gap: 2px;
+  }
+  .player-controls {
+    gap: 5px;
+  }
+  .player-toggle {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+  .player-skip {
+    width: 32px;
+    height: 32px;
+  }
+  .player-play {
+    width: 38px;
+    height: 38px;
+  }
+  .player-seek {
+    gap: 6px;
+    max-width: none;
+  }
+  .time {
+    width: 32px;
+    font-size: 10.5px;
+  }
+  .player-right {
+    grid-area: right;
+    gap: 2px;
+  }
+  .player-volume {
+    display: none;
+  }
+  .queue-badge {
+    top: -2px;
+    right: -3px;
+  }
+
+  /* Toasts float above the player bar ------------------------------------- */
+  .toasts {
+    left: 12px;
+    right: 12px;
+    bottom: 132px;
+    align-items: stretch;
+  }
+  .toast {
+    width: auto;
+    max-width: none;
+    flex: 1;
+  }
+}
+
+@media (max-width: 380px) {
+  .content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .sidebar {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .nav-item {
+    padding: 0 9px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  }
+  .track-head,
+  .track-row,
+  .track-table.is-sortable .track-head,
+  .track-row.is-sortable,
+  .track-table.no-album .track-head,
+  .track-row.no-album,
+  .track-table.is-sortable.no-album .track-head,
+  .track-row.is-sortable.no-album {
+    grid-template-columns: 20px 32px minmax(0, 1fr) 56px 30px;
+    column-gap: 5px;
+  }
+  .player-toggle {
+    width: 28px;
+    height: 28px;
+  }
+}

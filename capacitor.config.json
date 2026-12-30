@@ -1,0 +1,12 @@
+{
+  "appId": "io.enhaplayer.Music",
+  "appName": "ENHAPLAYER",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#12080d",
+    "allowMixedContent": false
+  }
+}

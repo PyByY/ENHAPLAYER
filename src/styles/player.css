@@ -1,0 +1,295 @@
+/* ==========================================================================
+   ENHAPLAYER · Player bar & sliders
+   ========================================================================== */
+
+.playerbar {
+  position: relative;
+  z-index: 50;
+  height: var(--player-h);
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(340px, 1.55fr) minmax(220px, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 0 22px;
+  background:
+    linear-gradient(180deg, var(--player-top), var(--player-bottom));
+  border-top: 1px solid rgba(var(--fg-rgb), 0.085);
+  box-shadow: 0 -14px 34px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+}
+
+.player-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.player-cover {
+  width: 56px;
+  height: 56px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+.cover-placeholder {
+  background: rgba(var(--fg-rgb), 0.045);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cover-placeholder .cover-fallback {
+  position: static;
+  background: transparent;
+  color: var(--text-faint);
+}
+.player-track-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.player-title-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.player-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.player-artist {
+  font-size: 12px;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.player-heart {
+  flex-shrink: 0;
+}
+
+.player-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.player-toggle {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+  transition:
+    background 0.14s,
+    color 0.14s;
+}
+.player-toggle:hover:not(:disabled) {
+  background: rgba(var(--fg-rgb), 0.08);
+  color: var(--text);
+}
+.player-toggle:disabled {
+  opacity: 0.35;
+}
+.player-toggle.is-active {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+.player-skip {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-dim);
+  flex-shrink: 0;
+  transition:
+    background 0.14s,
+    color 0.14s;
+}
+.player-skip:hover:not(:disabled) {
+  background: rgba(var(--fg-rgb), 0.08);
+  color: var(--text);
+}
+.player-skip:disabled {
+  opacity: 0.32;
+}
+.player-play {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--accent-light), var(--accent-strong));
+  color: var(--accent-contrast);
+  flex-shrink: 0;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 6px 16px rgba(var(--accent-strong-rgb), 0.36);
+  transition:
+    transform 0.14s var(--ease),
+    filter 0.14s,
+    box-shadow 0.14s;
+}
+.player-play:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: scale(1.05);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 8px 20px rgba(var(--accent-strong-rgb), 0.46);
+}
+.player-play:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.player-play:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+}
+
+.player-seek {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  max-width: 580px;
+}
+.time {
+  font-size: 11.5px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  width: 38px;
+  flex-shrink: 0;
+}
+.time-current {
+  text-align: right;
+}
+.time-total {
+  text-align: left;
+}
+
+.player-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+.queue-badge {
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 0 0 2px var(--badge-ring);
+}
+.player-volume {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.volume-slider {
+  width: 92px;
+}
+
+/* Sliders ----------------------------------------------------------------- */
+
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+  --fill: 0%;
+  min-width: 0;
+}
+.slider:focus {
+  outline: none;
+}
+.slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0 var(--fill),
+    rgba(var(--fg-rgb), 0.15) var(--fill) 100%
+  );
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--text-strong);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.14s,
+    transform 0.14s;
+}
+.slider:hover::-webkit-slider-thumb,
+.slider:active::-webkit-slider-thumb,
+.slider:focus-visible::-webkit-slider-thumb {
+  opacity: 1;
+  transform: scale(1);
+}
+.slider:hover::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--accent-light) 0 var(--fill),
+    rgba(var(--fg-rgb), 0.22) var(--fill) 100%
+  );
+}
+.slider:focus-visible::-webkit-slider-runnable-track {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.slider:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.seek-slider {
+  flex: 1;
+}
+
+@media (max-width: 1120px) {
+  .playerbar {
+    grid-template-columns: minmax(180px, 1fr) minmax(300px, 1.4fr) minmax(160px, 0.8fr);
+    gap: 14px;
+    padding: 0 16px;
+  }
+  .volume-slider {
+    width: 70px;
+  }
+}
